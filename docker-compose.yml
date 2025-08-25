@@ -1,0 +1,27 @@
+services:
+  db:
+    image: postgres:16
+    container_name: usuarios_db
+    environment:
+      POSTGRES_DB: usuarios
+      POSTGRES_USER: usuarios
+      POSTGRES_PASSWORD: usuarios
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  app:
+    build: .
+    container_name: reto_api
+    depends_on:
+      - db
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/usuarios
+      DB_USERNAME: usuarios
+      DB_PASSWORD: usuarios
+    ports:
+      - "8080:8080"
+
+volumes:
+  pgdata:
